@@ -1,0 +1,847 @@
+
+/* ================================
+   1. GLOBAL SETTINGS
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #160b19;
+    --primary: #ff6f9c;
+    --secondary: #ffb6cc;
+    --text: #fff5f8;
+    --muted: #c8aebc;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(130, 25, 75, 0.25),
+            transparent 40%
+        ),
+        radial-gradient(
+            circle at 85% 75%,
+            rgba(117, 30, 100, 0.22),
+            transparent 40%
+        ),
+        var(--background);
+
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* ================================
+   2. MAIN LAYOUT
+================================ */
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+.hero {
+    width: 100%;
+    max-width: 1200px;
+    min-height: 650px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+/* ================================
+   3. TEXT CONTENT
+================================ */
+
+.content {
+    text-align: left;
+    position: relative;
+    z-index: 2;
+    animation: fadeInUp 1s ease forwards;
+}
+
+.content::before {
+    content: "A LITTLE SURPRISE FOR YOU";
+    display: inline-block;
+
+    color: var(--secondary);
+    font-size: 11px;
+    letter-spacing: 5px;
+    font-weight: bold;
+
+    margin-bottom: 25px;
+}
+
+.content h1 {
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.2;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.content h2 {
+    color: var(--primary);
+    font-size: clamp(23px, 3vw, 36px);
+    line-height: 1.4;
+    margin-bottom: 40px;
+
+    text-shadow:
+        0 0 20px rgba(255, 111, 156, 0.3);
+}
+
+/* ================================
+   4. BUTTONS
+================================ */
+
+.buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+#yesBtn {
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #ff6f9c,
+        #e83e80
+    );
+
+    box-shadow:
+        0 5px 25px rgba(255, 80, 140, 0.3);
+}
+
+#yesBtn:hover {
+    transform: translateY(-5px) scale(1.05);
+
+    box-shadow:
+        0 10px 35px rgba(255, 80, 140, 0.5);
+}
+
+#noBtn {
+    color: var(--text);
+
+    background: rgba(255, 255, 255, 0.06);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+#noBtn:hover {
+    background: rgba(255, 255, 255, 0.13);
+    transform: translateY(-3px);
+}
+
+button:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 4px;
+}
+
+/* ================================
+   5. THREE.JS SCENE AREA
+================================ */
+
+.scene-container {
+    width: 100%;
+    height: 500px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Pink ambient glow */
+
+.scene-container::before {
+    content: "";
+
+    position: absolute;
+
+    width: 75%;
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(255, 75, 140, 0.17),
+        rgba(180, 40, 120, 0.06) 50%,
+        transparent 75%
+    );
+
+    filter: blur(20px);
+
+    z-index: 0;
+
+    animation: glowPulse 4s ease-in-out infinite;
+}
+
+/* Decorative orbital ring */
+
+.scene-container::after {
+    content: "";
+
+    position: absolute;
+
+    width: 85%;
+    aspect-ratio: 1;
+
+    border: 1px solid rgba(255, 160, 195, 0.12);
+    border-radius: 50%;
+
+    transform: rotateX(65deg);
+
+    z-index: 0;
+}
+
+#three-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+
+    position: relative;
+    z-index: 1;
+}
+
+/* ================================
+   6. ANIMATIONS
+================================ */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        opacity: 0.5;
+        transform: scale(0.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+/* ================================
+   7. RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 800px) {
+
+    .container {
+        padding: 35px 20px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .content {
+        text-align: center;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    .scene-container {
+        height: 350px;
+    }
+}
+
+@media (max-width: 450px) {
+
+    .content h1 {
+        font-size: 32px;
+    }
+
+    .content h2 {
+        font-size: 24px;
+    }
+
+    .scene-container {
+        height: 300px;
+    }
+
+    button {
+        padding: 13px 22px;
+    }
+}
+
+/* Accessibility: respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =================================
+  STEP 9 — CINEMATIC INTRO
+================================= */
+
+.experience-hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Fullscreen overlay */
+
+.intro-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    display: grid;
+    place-items: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            #411327,
+            #210e1d 55%,
+            #120912
+        );
+}
+
+/* Decorative glowing backgrounds */
+
+.intro-glow {
+    position: absolute;
+
+    width: 350px;
+    height: 350px;
+
+    border-radius: 50%;
+
+    filter: blur(100px);
+
+    opacity: 0.3;
+
+    pointer-events: none;
+}
+
+.intro-glow-one {
+    background: #ff347c;
+
+    top: -150px;
+    left: -100px;
+}
+
+.intro-glow-two {
+    background: #982c92;
+
+    bottom: -150px;
+    right: -100px;
+}
+
+/* Intro content */
+
+.intro-content {
+    position: relative;
+    z-index: 2;
+
+    width: min(90%, 650px);
+
+    text-align: center;
+
+    padding: 30px;
+}
+
+.intro-label {
+    display: block;
+
+    color: #ffb6d0;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 6px;
+
+    margin-bottom: 25px;
+}
+
+/* Animated heart */
+
+.intro-heart {
+    font-size: 90px;
+
+    color: #ff6f9c;
+
+    text-shadow:
+        0 0 20px #ff6f9c,
+        0 0 50px rgba(255, 70, 140, 0.6);
+
+    animation: introHeartbeat 1.8s ease-in-out infinite;
+
+    margin-bottom: 20px;
+}
+
+@keyframes introHeartbeat {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.15);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.1);
+    }
+
+    60% {
+        transform: scale(1);
+    }
+}
+
+/* Intro heading */
+
+.intro-content h1 {
+    color: #fff5f8;
+
+    font-size: clamp(30px, 5vw, 52px);
+
+    line-height: 1.25;
+
+    margin-bottom: 20px;
+}
+
+.intro-content h1 span {
+    display: block;
+
+    color: #ff8fb3;
+}
+
+/* Description */
+
+.intro-content p {
+    color: #d5b5c4;
+
+    font-size: 16px;
+
+    line-height: 1.7;
+
+    margin-bottom: 35px;
+}
+
+/* Enter button */
+
+.intro-button {
+    padding: 16px 34px;
+
+    background: linear-gradient(
+        135deg,
+        #ff75a4,
+        #d82e70
+    );
+
+    color: white;
+
+    border-radius: 50px;
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    box-shadow:
+        0 0 25px rgba(255, 80, 140, 0.35);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.intro-button span {
+    margin-left: 8px;
+}
+
+.intro-button:hover {
+    transform: translateY(-5px) scale(1.04);
+
+    box-shadow:
+        0 0 40px rgba(255, 80, 140, 0.6);
+}
+
+.intro-button:disabled {
+    cursor: default;
+    opacity: 0.8;
+}
+
+.intro-button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 5px;
+}
+
+/* Footer */
+
+.intro-footer {
+    margin-top: 55px;
+
+    color: rgba(255, 220, 235, 0.5);
+
+    font-size: 10px;
+
+    letter-spacing: 5px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .intro-heart {
+        font-size: 70px;
+    }
+
+    .intro-content {
+        padding: 20px;
+    }
+
+    .intro-content p {
+        font-size: 14px;
+    }
+
+    .intro-label {
+        letter-spacing: 4px;
+    }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .intro-heart {
+        animation: none;
+    }
+
+}
+
+/* =================================
+  REPLAY BUTTON
+================================= */
+
+.replay-button {
+    margin-top: 22px;
+
+    color: #ffb6d0;
+
+    background: rgba(255, 255, 255, 0.07);
+
+    border: 1px solid rgba(255, 182, 208, 0.35);
+
+    padding: 12px 25px;
+
+    transition: all 0.3s ease;
+}
+
+.replay-button:hover {
+    background: rgba(255, 111, 156, 0.18);
+
+    transform: translateY(-3px);
+}
+
+.replay-button[hidden] {
+    display: none;
+}
+
+/* =================================
+  MOBILE POLISH
+================================= */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 20px 15px;
+    }
+
+    .hero {
+        gap: 0;
+    }
+
+    .content {
+        padding-top: 20px;
+    }
+
+    .buttons {
+        width: 100%;
+        gap: 12px;
+    }
+
+    .buttons button {
+        flex: 1;
+        min-height: 48px;
+        padding: 12px 15px;
+        font-size: 13px;
+    }
+
+    .scene-container {
+        height: 320px;
+        overflow: hidden;
+    }
+
+    .replay-button {
+        min-height: 46px;
+    }
+
+    .intro-button {
+        min-height: 50px;
+    }
+
+}
+
+/* =================================
+  PLAYFUL NO BUTTON
+================================= */
+
+#noBtn {
+    position: relative;
+    z-index: 5;
+    white-space: nowrap;
+    touch-action: manipulation;
+    will-change: transform;
+}
+
+/* =================================
+  MUSIC PLAYER
+================================= */
+
+.music-player {
+    width: min(100%, 470px);
+    margin-top: 28px;
+    padding: 25px 26px 22px;
+    color: #f7f5f6;
+    background: #202022;
+    border: 1px solid rgba(220, 220, 224, 0.55);
+    border-radius: 24px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+}
+
+.music-player-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.music-track-title {
+    color: #f8f5f6;
+    font-size: clamp(18px, 2.3vw, 25px);
+    line-height: 1.25;
+    font-weight: 500;
+}
+
+.music-track-subtitle {
+    margin-top: 5px;
+    color: #c9c5c8;
+    font-size: 15px;
+}
+
+.music-favorite {
+    flex: 0 0 auto;
+    color: #ff456b;
+    font-size: 34px;
+    line-height: 1;
+}
+
+.music-timeline {
+    width: 100%;
+}
+
+.music-progress {
+    display: block;
+    width: 100%;
+    height: 8px;
+    margin: 0;
+    appearance: none;
+    border-radius: 999px;
+    background: linear-gradient(
+        to right,
+        #ff456b 0%,
+        #ff456b var(--progress, 0%),
+        #777579 var(--progress, 0%),
+        #777579 100%
+    );
+    cursor: pointer;
+}
+
+.music-progress::-webkit-slider-thumb {
+    width: 14px;
+    height: 14px;
+    appearance: none;
+    border: 0;
+    border-radius: 50%;
+    background: #ff456b;
+    box-shadow: 0 0 0 3px rgba(255, 69, 107, 0.18);
+}
+
+.music-progress::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border: 0;
+    border-radius: 50%;
+    background: #ff456b;
+    box-shadow: 0 0 0 3px rgba(255, 69, 107, 0.18);
+}
+
+.music-time {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 11px;
+    color: #f0edef;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.music-player-actions {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    margin-top: 22px;
+}
+
+.volume-control {
+    grid-column: 1;
+    justify-self: start;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #dedade;
+}
+
+.volume-icon {
+    color: #f3eff1;
+    font-size: 17px;
+    white-space: nowrap;
+}
+
+#musicVolume {
+    width: 92px;
+    accent-color: #ff456b;
+    cursor: pointer;
+}
+
+.music-toggle {
+    grid-column: 2;
+    justify-self: center;
+    display: grid;
+    width: 76px;
+    height: 76px;
+    place-items: center;
+    padding: 0;
+    color: #fff;
+    background: #333235;
+    border: 1px solid #777579;
+    border-radius: 50%;
+    font-size: 22px;
+    line-height: 1;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.music-toggle:hover {
+    transform: scale(1.06);
+    background: #414044;
+}
+
+.music-toggle.is-playing #musicPlayIcon {
+    animation: musicPulse 0.8s ease-in-out infinite alternate;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@keyframes musicPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.12); }
+}
+
+@media (max-width: 800px) {
+    .music-player {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .music-player {
+        padding: 21px 19px 18px;
+        border-radius: 20px;
+    }
+
+    .music-player-heading {
+        margin-bottom: 24px;
+    }
+
+    .music-track-subtitle {
+        font-size: 13px;
+    }
+
+    .music-toggle {
+        width: 60px;
+        height: 60px;
+    }
+}

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+        {
+            "imports":{
+            "three" : "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"
+        }
+        }
+    </script>
+</head>
+<body>
+    <!-- =================================
+         CINEMATIC INTRO
+    ================================= -->
+    <div class="intro-overlay" id="introOverlay">
+        <div class="intro-glow intro-glow-one"></div>
+        <div class="intro-glow intro-glow-two"></div>
+
+        <div class="intro-content">
+            <span class="intro-label">
+                A MOMENT JUST FOR YOU
+            </span>
+
+            <div class="intro-heart">
+                ♥
+            </div>
+
+            <h1>
+                I made something
+                <span>special for you...</span>
+            </h1>
+
+            <p>
+                There's a little surprise waiting for you.
+            </p>
+
+            <button id="enterBtn" class="intro-button" type="button">
+                Open your surprise
+                <span>♥</span>
+            </button>
+
+            <div class="intro-footer">
+                MADE WITH LOVE
+            </div>
+        </div>
+    </div>
+
+    <main class="container experience-hidden">
+        <section class="hero">
+            <div class="content">
+                <h1>Hey I have a Question ... </h1>
+                <h2>Will you be my Valentine &#128152;</h2>
+                <div class="buttons">
+                    <button id="yesBtn">YES ! ❤️</button>
+                    <button id="noBtn">Let me Think</button>
+                </div>
+                <button
+                    id="replayBtn"
+                    class="replay-button"
+                    type="button"
+                    hidden
+                >
+                    ↻ Replay experience
+                </button>
+                <!-- =================================
+                     MUSIC PLAYER
+                ================================= -->
+                <section class="music-player" aria-label="Music player">
+                    <div class="music-player-heading">
+                        <div>
+                            <p class="music-track-title">A little melody for you</p>
+                            <p class="music-track-subtitle">Romantic piano</p>
+                        </div>
+                        <span class="music-favorite" aria-hidden="true">♥</span>
+                    </div>
+
+                    <div class="music-timeline">
+                        <input
+                            type="range"
+                            id="musicProgress"
+                            class="music-progress"
+                            min="0"
+                            max="1"
+                            step="0.1"
+                            value="0"
+                            aria-label="Track progress"
+                        >
+                        <div class="music-time">
+                            <span id="musicCurrentTime">0:00</span>
+                            <span id="musicTimeRemaining">−0:00</span>
+                        </div>
+                    </div>
+
+                    <div class="music-player-actions">
+                        <label class="volume-control" for="musicVolume">
+                            <span class="volume-icon" aria-hidden="true">◖))</span>
+                            <input
+                                type="range"
+                                id="musicVolume"
+                                min="0"
+                                max="1"
+                                step="0.01"
+                                value="0.35"
+                                aria-label="Volume"
+                            >
+                        </label>
+
+                        <button
+                            id="musicToggle"
+                            class="music-toggle"
+                            type="button"
+                            aria-pressed="false"
+                            aria-label="Play music"
+                        >
+                            <span id="musicPlayIcon" aria-hidden="true">▶</span>
+                            <span id="musicStatus" class="visually-hidden">Play music</span>
+                        </button>
+                    </div>
+                </section>
+            </div>
+            <!-- Our Three.js 3D scene -->
+             <div class="scene-container" id="scene-container">
+                <canvas id="three-canvas"></canvas>
+             </div>
+        </section>
+          <!-- GSAP animation library -->
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    </main>
+    <script type="module" src="index.js"></script>
+    <audio
+        id="bgMusic"
+        src="assets/romantic-piano.mp3"
+        loop
+        preload="metadata">
+    </audio>
+</body>
+</html>
